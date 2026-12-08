@@ -4,9 +4,8 @@
 window.PORTFOLIO_PROJECTS = [
   {
     id: "news",
-    name: "뉴스 자동화 알림",
-    cardTitle: "뉴스 자동화\n알림",
-    label: "NEWS",
+    name: "나의 알림",
+    label: "ALERT",
     description: "",
     image: null, // 예: { src: "assets/news-screen.png", alt: "뉴스 알림 화면" }
     what: "",
@@ -35,20 +34,6 @@ window.PORTFOLIO_PROJECTS = [
     id: "mcp",
     name: "MCP",
     label: "MCP",
-    description: "",
-    image: null,
-    what: "",
-    problem: "",
-    roleAi: "",
-    results: "",
-    evidence: [],
-    runUrl: "",
-    learned: "",
-  },
-  {
-    id: "api",
-    name: "API 앱",
-    label: "API",
     description: "",
     image: null,
     what: "",
