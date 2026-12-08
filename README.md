@@ -4,7 +4,7 @@ HTML, CSS, JavaScript로 만든 정적 웹앱입니다. 추가 패키지 설치 
 
 ## 로컬에서 보기
 
-이 폴더에서 `python3 -m http.server 8000`을 실행한 뒤 브라우저에서 `http://localhost:8000`을 엽니다. 설치 관련 기능은 공개 HTTPS 주소에서 최종 확인합니다.
+이 폴더에서 `python3 -m http.server 8000`을 실행한 뒤 브라우저에서 `http://localhost:8000`을 엽니다. 공개 주소 : https://beyonnasemi.github.io/portfolio-sample/ (커밋하고 푸시하면 1~2분 뒤 반영)
 
 ## 프로젝트 내용 추가
 

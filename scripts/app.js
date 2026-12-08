@@ -120,4 +120,9 @@
   if (grid) renderHome(grid);
   const detail = document.getElementById("project-detail");
   if (detail) renderDetail(detail);
+
+  // 휴대폰 설치와 오프라인 열기 (https 주소 또는 localhost에서만 동작)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 })();
