@@ -20,6 +20,13 @@
       && Array.isArray(project.evidence) && project.evidence.some((item) => item.label?.trim() && usableUrl(item.url));
   }
 
+  // 바로 열 페이지(pageUrl)가 있는 프로젝트 : 상세 화면 대신 그 페이지로 연결한다. 같은 사이트 안의 주소만 허용한다.
+  function pageLink(project) {
+    const href = usableUrl(project.pageUrl);
+    if (!href || new URL(href).origin !== window.location.origin) return null;
+    return typeof project.description === "string" && project.description.trim() ? href : null;
+  }
+
   function element(tag, className, content) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -40,9 +47,10 @@
   function renderHome(root) {
     let readyCount = 0;
     projects.forEach((project, index) => {
-      const ready = Boolean(isReady(project));
+      const page = pageLink(project);
+      const ready = Boolean(page || isReady(project));
       if (ready) readyCount++;
-      const card = element("article", `project-card${ready ? " is-ready" : ""}`);
+      const card = element("article", `project-card${ready ? " is-ready" : ""}${page && !project.image ? " is-page" : ""}`);
       const top = element("div", "card-top");
       top.append(element("span", "card-number", `${String(index + 1).padStart(2, "0")} / ${project.label}`));
       top.append(element("span", "card-status", ready ? "내용 보기 가능" : "준비 중"));
@@ -54,12 +62,14 @@
       body.append(element("h3", "card-title", project.cardTitle || project.name));
       if (ready) {
         body.append(element("p", "card-description", project.description));
-        const image = element("img", "card-image");
-        image.src = usableUrl(project.image.src);
-        image.alt = project.image.alt;
-        image.loading = "lazy";
-        body.append(image);
-        body.append(link("상세 보기 ↗", `project.html?id=${encodeURIComponent(project.id)}`, "card-link"));
+        if (project.image && usableUrl(project.image.src)) {
+          const image = element("img", "card-image");
+          image.src = usableUrl(project.image.src);
+          image.alt = project.image.alt || "";
+          image.loading = "lazy";
+          body.append(image);
+        }
+        body.append(page ? link("알림 보기 ↗", page, "card-link") : link("상세 보기 ↗", `project.html?id=${encodeURIComponent(project.id)}`, "card-link"));
       }
       card.append(body);
       root.append(card);

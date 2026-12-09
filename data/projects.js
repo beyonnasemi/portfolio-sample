@@ -7,7 +7,8 @@ window.PORTFOLIO_PROJECTS = [
     name: "뉴스 자동화 알림",
     cardTitle: "뉴스 자동화\n알림",
     label: "NEWS",
-    description: "",
+    description: "관심 키워드 뉴스와 오늘 급식을 매일 아침 메일로 받고, 같은 알림을 이 포트폴리오에서 확인합니다.",
+    pageUrl: "alerts.html", // 바로 열 페이지. 이 항목과 description이 있으면 아래 항목이 비어 있어도 카드가 열립니다.
     image: null, // 예: { src: "assets/news-screen.png", alt: "뉴스 알림 화면" }
     what: "",
     problem: "",
