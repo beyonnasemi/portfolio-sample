@@ -4,8 +4,9 @@
 window.PORTFOLIO_PROJECTS = [
   {
     id: "news",
-    name: "나의 알림",
-    label: "ALERT",
+    name: "뉴스 자동화 알림",
+    cardTitle: "뉴스 자동화\n알림",
+    label: "NEWS",
     description: "",
     image: null, // 예: { src: "assets/news-screen.png", alt: "뉴스 알림 화면" }
     what: "",
