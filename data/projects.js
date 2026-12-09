@@ -1,14 +1,15 @@
 // 이 파일만 고치면 홈 카드와 프로젝트 상세 페이지에 함께 반영됩니다.
 // 공개 전에는 이미지와 연결한 결과물에 개인정보가 없는지 확인하세요.
-// 빈 항목은 계속 '준비 중'으로 표시됩니다. 아래 필수 항목을 모두 채우면 카드가 열립니다.
+// 뉴스 카드는 공개 피드의 뉴스와 오늘 급식을 보여 줍니다. 다른 빈 항목은 '준비 중'으로 표시됩니다.
+// 다른 프로젝트는 아래 필수 항목을 모두 채우면 카드가 열립니다.
 window.PORTFOLIO_PROJECTS = [
   {
     id: "news",
     name: "뉴스 자동화 알림",
     cardTitle: "뉴스 자동화\n알림",
     label: "NEWS",
-    description: "관심 키워드 뉴스와 오늘 급식을 매일 아침 메일로 받고, 같은 알림을 이 포트폴리오에서 확인합니다.",
-    pageUrl: "alerts.html", // 바로 열 페이지. 이 항목과 description이 있으면 아래 항목이 비어 있어도 카드가 열립니다.
+    feedUrl: "https://script.google.com/macros/s/AKfycbwkHItM3go81rQD8fLzHewCiijwYLSX672QDqpdAAk-3pmvz-VfWETJS1_GceFi9FicTA/exec",
+    description: "",
     image: null, // 예: { src: "assets/news-screen.png", alt: "뉴스 알림 화면" }
     what: "",
     problem: "",

@@ -20,13 +20,6 @@
       && Array.isArray(project.evidence) && project.evidence.some((item) => item.label?.trim() && usableUrl(item.url));
   }
 
-  // 바로 열 페이지(pageUrl)가 있는 프로젝트 : 상세 화면 대신 그 페이지로 연결한다. 같은 사이트 안의 주소만 허용한다.
-  function pageLink(project) {
-    const href = usableUrl(project.pageUrl);
-    if (!href || new URL(href).origin !== window.location.origin) return null;
-    return typeof project.description === "string" && project.description.trim() ? href : null;
-  }
-
   function element(tag, className, content) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -44,13 +37,89 @@
     return node;
   }
 
+  function todayInKorea() {
+    return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
+  }
+
+  function renderNewsPanel(data) {
+    if (!Array.isArray(data?.news)) return null;
+    const articles = data.news
+      .filter((item) => typeof item?.title === "string" && item.title.trim() && usableUrl(item.link))
+      .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+      .slice(0, 3);
+    if (!articles.length) return null;
+
+    const panel = element("section", "feed-panel");
+    panel.append(element("h4", "feed-heading", "최근 뉴스"));
+    const list = element("ol", "feed-news-list");
+    articles.forEach((item) => {
+      const row = element("li");
+      row.append(link(item.title.trim(), usableUrl(item.link), "feed-news-link"));
+      list.append(row);
+    });
+    panel.append(list);
+    return panel;
+  }
+
+  function renderMealPanel(data) {
+    const meal = data?.meal;
+    if (meal?.date !== todayInKorea() || !Array.isArray(meal.meals)) return null;
+    const meals = meal.meals
+      .filter((item) => typeof item?.type === "string" && item.type.trim() && Array.isArray(item.dishes))
+      .map((item) => ({ type: item.type.trim(), dishes: item.dishes.filter((dish) => typeof dish === "string" && dish.trim()) }))
+      .filter((item) => item.dishes.length);
+    if (!meals.length) return null;
+
+    const panel = element("section", "feed-panel");
+    panel.append(element("h4", "feed-heading", "오늘 급식"));
+    const list = element("div", "feed-meal-list");
+    meals.forEach((item) => {
+      const row = element("div", "feed-meal");
+      row.append(element("strong", "feed-meal-type", item.type));
+      row.append(element("p", "feed-meal-dishes", item.dishes.join(" · ")));
+      list.append(row);
+    });
+    panel.append(list);
+    return panel;
+  }
+
+  function renderNewsCard(project, index) {
+    const card = element("article", "project-card news-card");
+    const top = element("div", "card-top");
+    top.append(element("span", "card-number", `${String(index + 1).padStart(2, "0")} / ${project.label}`));
+    card.append(top);
+    card.append(element("h3", "card-title", project.cardTitle || project.name));
+    const panels = element("div", "feed-panels");
+    card.append(panels);
+
+    const feedUrl = usableUrl(project.feedUrl);
+    if (feedUrl) {
+      fetch(feedUrl, { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error("피드를 불러오지 못했습니다.");
+          return response.json();
+        })
+        .then((data) => {
+          const news = renderNewsPanel(data);
+          const meal = renderMealPanel(data);
+          if (news) panels.append(news);
+          if (meal) panels.append(meal);
+        })
+        .catch(() => {});
+    }
+    return card;
+  }
+
   function renderHome(root) {
     let readyCount = 0;
     projects.forEach((project, index) => {
-      const page = pageLink(project);
-      const ready = Boolean(page || isReady(project));
+      if (project.id === "news") {
+        root.append(renderNewsCard(project, index));
+        return;
+      }
+      const ready = Boolean(isReady(project));
       if (ready) readyCount++;
-      const card = element("article", `project-card${ready ? " is-ready" : ""}${page && !project.image ? " is-page" : ""}`);
+      const card = element("article", `project-card${ready ? " is-ready" : ""}`);
       const top = element("div", "card-top");
       top.append(element("span", "card-number", `${String(index + 1).padStart(2, "0")} / ${project.label}`));
       top.append(element("span", "card-status", ready ? "내용 보기 가능" : "준비 중"));
@@ -62,19 +131,18 @@
       body.append(element("h3", "card-title", project.cardTitle || project.name));
       if (ready) {
         body.append(element("p", "card-description", project.description));
-        if (project.image && usableUrl(project.image.src)) {
-          const image = element("img", "card-image");
-          image.src = usableUrl(project.image.src);
-          image.alt = project.image.alt || "";
-          image.loading = "lazy";
-          body.append(image);
-        }
-        body.append(page ? link("알림 보기 ↗", page, "card-link") : link("상세 보기 ↗", `project.html?id=${encodeURIComponent(project.id)}`, "card-link"));
+        const image = element("img", "card-image");
+        image.src = usableUrl(project.image.src);
+        image.alt = project.image.alt;
+        image.loading = "lazy";
+        body.append(image);
+        body.append(link("상세 보기 ↗", `project.html?id=${encodeURIComponent(project.id)}`, "card-link"));
       }
       card.append(body);
       root.append(card);
     });
-    document.getElementById("project-count").textContent = `${String(projects.length).padStart(2, "0")} / ${readyCount ? `${readyCount}개 공개` : "준비 중"}`;
+    const pendingCount = projects.filter((project) => project.id !== "news").length - readyCount;
+    document.getElementById("project-count").textContent = `${String(projects.length).padStart(2, "0")} / ${readyCount ? `${readyCount}개 공개` : `${pendingCount}개 준비 중`}`;
   }
 
   function detailSection(title, text) {
