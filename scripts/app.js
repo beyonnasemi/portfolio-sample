@@ -209,29 +209,107 @@
     const fallback = document.getElementById("contact-fallback");
     const copyText = document.getElementById("contact-copy-text");
     const openLink = document.getElementById("contact-open-link");
+    const directSend = document.getElementById("contact-direct-send");
     const kakaoUrl = "https://open.kakao.com/o/soGtjIld";
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbwkHItM3go81rQD8fLzHewCiijwYLSX672QDqpdAAk-3pmvz-VfWETJS1_GceFi9FicTA/exec";
 
-    [nameField, messageField].forEach((field) => field.addEventListener("input", () => field.setCustomValidity("")));
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const name = nameField.value.trim();
-      const message = messageField.value.trim();
-      if (!name) {
-        nameField.setCustomValidity("이름을 입력해 주세요.");
-        nameField.reportValidity();
-        return;
-      }
-      if (!message) {
-        messageField.setCustomValidity("내용을 입력해 주세요.");
-        messageField.reportValidity();
-        return;
-      }
-
-      const text = `[포트폴리오 문의] 이름 : ${name} / 종류 : ${kindField.value} / 내용 : ${message}`;
+    function clearFeedback() {
       status.hidden = true;
       fallback.hidden = true;
       openLink.hidden = true;
       copyText.value = "";
+    }
+
+    function contactValues() {
+      nameField.value = nameField.value.trim();
+      messageField.value = messageField.value.trim();
+      if (!form.reportValidity()) return null;
+      return { name: nameField.value, kind: kindField.value, message: messageField.value };
+    }
+
+    function postContact(values) {
+      return new Promise((resolve, reject) => {
+        const token = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        const frameName = `contact-response-${token}`;
+        const frame = document.createElement("iframe");
+        frame.name = frameName;
+        frame.title = "문의 전송 응답";
+        frame.hidden = true;
+        const request = document.createElement("form");
+        request.method = "POST";
+        request.action = scriptUrl;
+        request.target = frameName;
+        request.hidden = true;
+        for (const [key, value] of Object.entries({ ...values, token })) {
+          const field = document.createElement("input");
+          field.type = "hidden";
+          field.name = key;
+          field.value = value;
+          request.append(field);
+        }
+        let done = false;
+        let timer;
+        function finish(result, error) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          window.removeEventListener("message", onMessage);
+          request.remove();
+          frame.remove();
+          if (error) reject(error);
+          else resolve(result);
+        }
+        function onMessage(event) {
+          const data = event.data;
+          if (data?.type !== "portfolio-contact-result" || data.token !== token) return;
+          finish(data);
+        }
+        window.addEventListener("message", onMessage);
+        timer = window.setTimeout(() => finish(null, new Error("response_timeout")), 20000);
+        document.body.append(frame, request);
+        try {
+          request.submit();
+        } catch (error) {
+          finish(null, error);
+        }
+      });
+    }
+
+    directSend.addEventListener("click", async () => {
+      const values = contactValues();
+      if (!values) return;
+      clearFeedback();
+      directSend.disabled = true;
+      directSend.textContent = "전송 중…";
+      try {
+        const result = await postContact(values);
+        if (result.ok) {
+          status.textContent = "전송됨";
+          form.reset();
+        } else if (result.code === "daily_limit") {
+          status.textContent = "오늘 접수 가능한 20건이 모두 찼습니다. 카톡으로 문의해 주세요.";
+        } else if (result.code === "mail_error") {
+          status.textContent = "문의는 저장됐지만 메일 알림에 실패했습니다. 카톡으로 문의해 주세요.";
+        } else {
+          status.textContent = "전송에 실패했습니다. 카톡으로 문의해 주세요.";
+        }
+      } catch {
+        status.textContent = "전송 결과를 확인하지 못했습니다. 카톡으로 문의해 주세요. 이미 접수됐을 수 있습니다.";
+      } finally {
+        status.hidden = false;
+        directSend.disabled = false;
+        directSend.textContent = "바로 보내기";
+      }
+    });
+
+    [nameField, messageField].forEach((field) => field.addEventListener("input", () => field.setCustomValidity("")));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const values = contactValues();
+      if (!values) return;
+
+      const text = `[포트폴리오 문의] 이름 : ${values.name} / 종류 : ${values.kind} / 내용 : ${values.message}`;
+      clearFeedback();
 
       let copyTask;
       try {

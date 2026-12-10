@@ -47,7 +47,7 @@
         <strong id="contact-title">문의하기</strong>
         <form class="contact-form" id="contact-form" autocomplete="off">
           <label for="contact-name">이름</label>
-          <input id="contact-name" type="text" autocomplete="off" required>
+          <input id="contact-name" type="text" autocomplete="off" maxlength="80" required>
           <label for="contact-kind">문의 종류</label>
           <select id="contact-kind" required>
             <option value="" selected disabled>선택해 주세요</option>
@@ -56,9 +56,12 @@
             <option value="기타">기타</option>
           </select>
           <label for="contact-message">내용</label>
-          <textarea id="contact-message" rows="5" required></textarea>
-          <p class="contact-note">입력한 내용은 자동으로 전송되지 않습니다. 채팅창에 직접 붙여 넣어 주세요.</p>
-          <button class="kakao-link" type="submit">카톡으로 문의 <span aria-hidden="true">↗</span></button>
+          <textarea id="contact-message" rows="5" maxlength="500" required></textarea>
+          <p class="contact-note">내용은 500자까지, 바로 보내기는 하루 20건까지 접수합니다. 바로 보내면 문의 시트에 저장되고 메일 알림이 전송됩니다. 카톡으로 문의할 때는 글을 복사해 채팅창에 붙여 넣어 주세요.</p>
+          <div class="contact-actions">
+            <button class="direct-send" id="contact-direct-send" type="button">바로 보내기</button>
+            <button class="kakao-link" type="submit">카톡으로 문의 <span aria-hidden="true">↗</span></button>
+          </div>
           <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
           <div class="contact-fallback" id="contact-fallback" hidden>
             <label for="contact-copy-text">직접 복사할 글</label>
