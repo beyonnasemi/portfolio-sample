@@ -14,6 +14,13 @@
     }
   }
 
+  // description + pageUrl(같은 사이트 안 주소)만 있으면 글 6칸 없이 그 페이지로 바로 연결
+  function pageLink(project) {
+    if (typeof project.description !== "string" || !project.description.trim()) return null;
+    const url = usableUrl(project.pageUrl);
+    return url && new URL(url).origin === window.location.origin ? url : null;
+  }
+
   function isReady(project) {
     return requiredText.every((key) => typeof project[key] === "string" && project[key].trim())
       && project.image && usableUrl(project.image.src) && project.image.alt?.trim()
@@ -132,7 +139,8 @@
         root.append(renderNewsCard(project, index));
         return;
       }
-      const ready = Boolean(isReady(project));
+      const page = pageLink(project);
+      const ready = Boolean(isReady(project)) || Boolean(page);
       if (ready) readyCount++;
       const card = element("article", `project-card${ready ? " is-ready" : ""}`);
       const top = element("div", "card-top");
@@ -144,7 +152,10 @@
       card.append(mark);
       const body = element("div", "card-body");
       body.append(element("h3", "card-title", project.cardTitle || project.name));
-      if (ready) {
+      if (page) {
+        body.append(element("p", "card-description", project.description));
+        body.append(link("화면 보기 ↗", page, "card-link"));
+      } else if (ready) {
         body.append(element("p", "card-description", project.description));
         const image = element("img", "card-image");
         image.src = usableUrl(project.image.src);

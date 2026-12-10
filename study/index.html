@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>일정공부</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>일정공부</h1>
+      <p id="today" class="sub">오늘 날짜 불러오는 중</p>
+    </div>
+    <button id="reload" type="button" class="ghost">새로 고침</button>
+  </header>
+
+  <main>
+    <form id="addForm" class="card form" autocomplete="off">
+      <label>제목
+        <input id="title" type="text" maxlength="100" placeholder="예: 수학 공부" required>
+      </label>
+      <div class="row">
+        <label>날짜 <input id="date" type="date" required></label>
+        <label>시간 <input id="time" type="time"></label>
+        <label>구분
+          <select id="kind">
+            <option>일정</option>
+            <option>공부</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" id="addBtn">등록</button>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <section id="list" aria-label="일정 목록"></section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
