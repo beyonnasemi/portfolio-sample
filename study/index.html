@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>일정공부</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <header class="top">
@@ -12,32 +12,121 @@
       <h1>일정공부</h1>
       <p id="today" class="sub">오늘 날짜 불러오는 중</p>
     </div>
-    <button id="reload" type="button" class="ghost">새로 고침</button>
+    <div class="top-btns">
+      <button id="reload" type="button" class="ghost">새로 고침</button>
+      <button id="openAdd" type="button">+ 일정 추가</button>
+    </div>
   </header>
 
   <main>
-    <form id="addForm" class="card form" autocomplete="off">
-      <label>제목
-        <input id="title" type="text" maxlength="100" placeholder="예: 수학 공부" required>
-      </label>
+    <section class="stats" aria-label="요약">
+      <div class="stat"><span class="k">오늘 할 일</span><b id="sToday">-</b><span id="sTodaySub" class="s"></span></div>
+      <div class="stat"><span class="k">이번 주 공부</span><b id="sWeek">-</b><div class="bar"><i id="sWeekBar"></i></div></div>
+      <div class="stat"><span class="k">연속 공부</span><b id="sStreak">-</b><span id="sStreakSub" class="s"></span></div>
+      <div class="stat"><span class="k">다음 시험</span><b id="sExam">-</b><span id="sExamSub" class="s"></span></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-view="cal" aria-selected="true">달력</button>
+      <button type="button" role="tab" data-view="tt" aria-selected="false">시간표</button>
+      <button type="button" role="tab" data-view="study" aria-selected="false">공부 관리</button>
+    </nav>
+
+    <p id="status" class="status" role="status">불러오는 중</p>
+
+    <section id="view-cal" class="view">
+      <div class="cal-head">
+        <button id="prevMonth" type="button" class="ghost icon" aria-label="이전 달">‹</button>
+        <h2 id="monthTitle"></h2>
+        <button id="nextMonth" type="button" class="ghost icon" aria-label="다음 달">›</button>
+        <button id="thisMonth" type="button" class="ghost">오늘</button>
+      </div>
+      <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div id="calGrid" class="cal-grid"></div>
+      <p class="legend"><i class="k-일정"></i>일정 <i class="k-공부"></i>공부 <i class="k-시험"></i>시험 <i class="k-과제"></i>과제 · 날짜를 누르면 상세 일정</p>
+    </section>
+
+    <section id="view-tt" class="view" hidden>
+      <div class="tt-wrap"><table id="ttTable" class="tt"></table></div>
+      <p class="hint">칸을 누르면 과목 입력 · 저장하면 구글 시트 '시간표' 탭에 기록</p>
+    </section>
+
+    <section id="view-study" class="view" hidden>
+      <div class="card goal">
+        <div class="goal-top">
+          <h3>이번 주 공부 목표</h3>
+          <form id="goalForm" class="goal-form">
+            <input id="goalHours" type="number" min="0" max="168" step="0.5" aria-label="목표 시간">
+            <span>시간</span>
+            <button type="submit" class="small">저장</button>
+          </form>
+        </div>
+        <div class="bar big"><i id="goalBar"></i></div>
+        <p id="goalText" class="s"></p>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>과목별 공부 시간 (이번 주)</h3><div id="subjectBars" class="hbars"></div></div>
+        <div class="card"><h3>최근 7일</h3><div id="dayBars" class="vbars"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>다가오는 시험 · 과제</h3><ul id="upcoming" class="plain"></ul></div>
+        <div class="card"><h3>밀린 공부 · 과제</h3><ul id="overdue" class="plain"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 날짜 상세 -->
+  <dialog id="dayDlg" class="dlg">
+    <div class="dlg-head">
+      <h2 id="dayTitle"></h2>
+      <button type="button" class="ghost icon" data-close aria-label="닫기">×</button>
+    </div>
+    <div id="dayTT" class="chips"></div>
+    <div id="dayItems"></div>
+    <button id="dayAdd" type="button" class="wide">+ 이 날짜에 추가</button>
+  </dialog>
+
+  <!-- 일정 추가 -->
+  <dialog id="addDlg" class="dlg">
+    <form id="addForm" class="form" autocomplete="off">
+      <div class="dlg-head">
+        <h2>일정 추가</h2>
+        <button type="button" class="ghost icon" data-close aria-label="닫기">×</button>
+      </div>
+      <label>제목 <input id="title" type="text" maxlength="100" placeholder="예: 수학 문제집 3단원" required></label>
       <div class="row">
         <label>날짜 <input id="date" type="date" required></label>
         <label>시간 <input id="time" type="time"></label>
-        <label>구분
-          <select id="kind">
-            <option>일정</option>
-            <option>공부</option>
-          </select>
-        </label>
       </div>
+      <div class="row">
+        <label>구분
+          <select id="kind"><option>일정</option><option>공부</option><option>시험</option><option>과제</option></select>
+        </label>
+        <label id="subjectWrap">과목 <input id="subject" type="text" maxlength="20" list="subjectList" placeholder="예: 수학"></label>
+      </div>
+      <label id="minutesWrap">공부 시간(분) <input id="minutes" type="number" min="0" max="1440" step="5" placeholder="예: 50"></label>
+      <label>메모 <input id="memo" type="text" maxlength="200" placeholder="개인정보는 적지 않기"></label>
+      <datalist id="subjectList"></datalist>
       <button type="submit" id="addBtn">등록</button>
     </form>
+  </dialog>
 
-    <p id="status" class="status" role="status"></p>
-    <section id="list" aria-label="일정 목록"></section>
-  </main>
+  <!-- 시간표 칸 -->
+  <dialog id="ttDlg" class="dlg small-dlg">
+    <form id="ttForm" class="form">
+      <div class="dlg-head">
+        <h2 id="ttTitle"></h2>
+        <button type="button" class="ghost icon" data-close aria-label="닫기">×</button>
+      </div>
+      <label>과목 <input id="ttSubject" type="text" maxlength="20" list="subjectList"></label>
+      <div class="row">
+        <button type="button" id="ttClear" class="ghost">지우기</button>
+        <button type="submit" id="ttSave">저장</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

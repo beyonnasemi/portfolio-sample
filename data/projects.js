@@ -23,7 +23,7 @@ window.PORTFOLIO_PROJECTS = [
     id: "study",
     name: "일정공부 앱",
     label: "STUDY",
-    description: "일정과 공부 계획을 날짜별로 등록하고 완료를 표시하는 화면. 구글 시트에 저장",
+    description: "달력에 일정 · 시험 · 과제를 표시하고, 학교 시간표와 주간 공부 목표 · 과목별 공부 시간을 관리하는 앱. 구글 시트에 저장",
     pageUrl: "study/index.html", // 같은 사이트 안 페이지 : 카드에서 바로 이동
     image: null,
     what: "",
