@@ -216,6 +216,6 @@
 
   // 휴대폰 설치와 오프라인 열기 (https 주소 또는 localhost에서만 동작)
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=news-alert-2").catch(() => {}));
   }
 })();
