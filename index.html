@@ -11,7 +11,7 @@
   <title>홍길동 · AI 실무 프로젝트 과정</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles/app.css?v=contact-2">
+  <link rel="stylesheet" href="styles/app.css?v=contact-3">
 </head>
 <body>
   <div class="page">
@@ -25,7 +25,10 @@
         <h1 id="intro-title"><span>AI로 필요한 것을</span><span>직접 만드는</span><span class="highlight">홍길동</span></h1>
         <div class="hero-bottom">
           <p class="lead">AI 실무 프로젝트 과정에서 만든 결과물을 한곳에서 보여 줍니다.</p>
-          <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+          <div class="hero-actions">
+            <a class="hero-link" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+            <a class="hero-link hero-link-line" href="#contact">문의하기 <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </section>
       <div class="ticker-window" aria-hidden="true"><div class="ticker"><div class="ticker-track">
@@ -43,7 +46,7 @@
       <span>마지막 업데이트 · 2026.12.10</span>
       <a class="footer-link" href="#install-guide">휴대폰 설치 안내 ↗</a>
       <div class="install-guide" id="install-guide"><strong>휴대폰 설치</strong><p>안드로이드에서는 크롬 메뉴(⋮)의 ‘앱 설치’ 또는 ‘홈 화면에 추가’, iPhone에서는 사파리 공유 메뉴의 ‘홈 화면에 추가’를 선택하세요.</p></div>
-      <section class="footer-contact" aria-labelledby="contact-title">
+      <section class="footer-contact" id="contact" aria-labelledby="contact-title">
         <strong id="contact-title">문의하기</strong>
         <form class="contact-form" id="contact-form" autocomplete="off">
           <label for="contact-name">이름</label>
@@ -74,6 +77,6 @@
     </footer>
   </div>
   <script src="data/projects.js?v=news-alert-3" defer></script>
-  <script src="scripts/app.js?v=contact-2" defer></script>
+  <script src="scripts/app.js?v=contact-3" defer></script>
 </body>
 </html>

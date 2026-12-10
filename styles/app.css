@@ -33,6 +33,11 @@
     .lead { max-width:490px; margin:0; color:var(--muted); font-size:clamp(1rem,1.45vw,1.24rem); font-weight:600; }
     .hero-link { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:0 24px; border-radius:999px; background:var(--lime); color:var(--bg); font-size:.92rem; font-weight:900; text-decoration:none; white-space:nowrap; }
     .hero-link span { margin-left:16px; font-size:1.15em; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .hero-link-line { background:transparent; color:var(--text); border:1px solid var(--line); }
+    .hero-link-line span { color:var(--lime); }
+    .hero-link-line:hover { border-color:var(--lime); }
+    #contact { scroll-margin-top:24px; }
     .ticker-window { overflow:hidden; margin:0 -44px 104px; padding:15px 0; }
     .ticker { display:flex; width:max-content; padding:12px 0; transform:rotate(-1.4deg); background:var(--lime); color:var(--bg); }
     .ticker-track { display:flex; width:max-content; animation:drift 32s linear infinite; }
