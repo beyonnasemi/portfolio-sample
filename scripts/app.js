@@ -199,6 +199,70 @@
   const detail = document.getElementById("project-detail");
   if (detail) renderDetail(detail);
 
+  function setupContact() {
+    const form = document.getElementById("contact-form");
+    if (!form) return;
+    const nameField = document.getElementById("contact-name");
+    const kindField = document.getElementById("contact-kind");
+    const messageField = document.getElementById("contact-message");
+    const status = document.getElementById("contact-status");
+    const fallback = document.getElementById("contact-fallback");
+    const copyText = document.getElementById("contact-copy-text");
+    const openLink = document.getElementById("contact-open-link");
+    const kakaoUrl = "https://open.kakao.com/o/soGtjIld";
+
+    [nameField, messageField].forEach((field) => field.addEventListener("input", () => field.setCustomValidity("")));
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const name = nameField.value.trim();
+      const message = messageField.value.trim();
+      if (!name) {
+        nameField.setCustomValidity("이름을 입력해 주세요.");
+        nameField.reportValidity();
+        return;
+      }
+      if (!message) {
+        messageField.setCustomValidity("내용을 입력해 주세요.");
+        messageField.reportValidity();
+        return;
+      }
+
+      const text = `[포트폴리오 문의] 이름 : ${name} / 종류 : ${kindField.value} / 내용 : ${message}`;
+      status.hidden = true;
+      fallback.hidden = true;
+      openLink.hidden = true;
+      copyText.value = "";
+
+      let copyTask;
+      try {
+        copyTask = navigator.clipboard?.writeText(text) ?? Promise.reject(new Error("클립보드 사용 불가"));
+      } catch (error) {
+        copyTask = Promise.reject(error);
+      }
+      try {
+        await copyTask;
+        status.textContent = "복사됨 · 채팅창에 붙여 넣고 전송";
+      } catch {
+        status.textContent = "복사되지 않았습니다. 아래 글을 직접 복사한 뒤 카카오톡 채팅을 열어 주세요.";
+        copyText.value = text;
+        fallback.hidden = false;
+        openLink.hidden = false;
+        status.hidden = false;
+        return;
+      }
+      status.hidden = false;
+      try {
+        const chatWindow = window.open(kakaoUrl, "_blank");
+        if (chatWindow) chatWindow.opener = null;
+        else openLink.hidden = false;
+      } catch {
+        openLink.hidden = false;
+      }
+    });
+  }
+
+  setupContact();
+
   // 휴대폰 설치와 오프라인 열기 (https 주소 또는 localhost에서만 동작)
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

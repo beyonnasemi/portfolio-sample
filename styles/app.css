@@ -62,8 +62,19 @@
     .install-guide { width:100%; margin:6px 0 0; color:var(--muted); font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; font-size:14px; }
     .footer-contact { display:flex; flex-direction:column; align-items:flex-start; gap:12px; width:100%; margin-top:12px; font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; }
     .footer-contact strong { color:var(--text); font-size:14px; font-weight:800; }
-    .kakao-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; max-width:100%; padding:10px 20px; border-radius:999px; background:var(--lime); color:var(--bg); font-size:14px; font-weight:900; line-height:1.4; text-align:center; text-decoration:none; }
+    .contact-form { display:grid; gap:10px; width:min(100%,560px); min-width:0; }
+    .contact-form label { color:var(--text); font-size:14px; font-weight:700; }
+    .contact-form input,.contact-form select,.contact-form textarea { display:block; width:100%; min-width:0; min-height:48px; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--text); font:inherit; font-size:16px; }
+    .contact-form textarea { min-height:132px; resize:vertical; overflow-wrap:anywhere; }
+    .contact-form input:focus-visible,.contact-form select:focus-visible,.contact-form textarea:focus-visible { outline:3px solid var(--lime); outline-offset:2px; }
+    .contact-note { margin:0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+    .kakao-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; max-width:100%; margin-top:8px; padding:10px 20px; border:0; border-radius:999px; background:var(--lime); color:var(--bg); font:inherit; font-size:14px; font-weight:900; line-height:1.4; text-align:center; cursor:pointer; }
     .kakao-link:hover { background:var(--text); }
+    .contact-status { margin:4px 0 0; color:var(--lime); font-size:14px; font-weight:700; overflow-wrap:anywhere; }
+    .contact-fallback { min-width:0; }
+    .contact-fallback label { display:block; margin-bottom:8px; }
+    .contact-open-link { display:inline-flex; align-items:center; min-height:44px; color:var(--text); text-underline-offset:5px; }
+    .contact-status[hidden],.contact-fallback[hidden],.contact-open-link[hidden] { display:none; }
     @media (max-width:700px) {
       .page { width:min(100% - 36px,540px); }
       .site-header { min-height:72px; gap:12px; }

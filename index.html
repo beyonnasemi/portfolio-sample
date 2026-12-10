@@ -45,7 +45,27 @@
       <div class="install-guide" id="install-guide"><strong>휴대폰 설치</strong><p>안드로이드에서는 크롬 메뉴(⋮)의 ‘앱 설치’ 또는 ‘홈 화면에 추가’, iPhone에서는 사파리 공유 메뉴의 ‘홈 화면에 추가’를 선택하세요.</p></div>
       <section class="footer-contact" aria-labelledby="contact-title">
         <strong id="contact-title">문의하기</strong>
-        <a class="kakao-link" href="https://open.kakao.com/o/soGtjIld" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 1:1 오픈채팅으로 문의하기 (새 창)">카카오톡 1:1 오픈채팅 <span aria-hidden="true">↗</span></a>
+        <form class="contact-form" id="contact-form" autocomplete="off">
+          <label for="contact-name">이름</label>
+          <input id="contact-name" type="text" autocomplete="off" required>
+          <label for="contact-kind">문의 종류</label>
+          <select id="contact-kind" required>
+            <option value="" selected disabled>선택해 주세요</option>
+            <option value="협업 제안">협업 제안</option>
+            <option value="질문">질문</option>
+            <option value="기타">기타</option>
+          </select>
+          <label for="contact-message">내용</label>
+          <textarea id="contact-message" rows="5" required></textarea>
+          <p class="contact-note">입력한 내용은 자동으로 전송되지 않습니다. 채팅창에 직접 붙여 넣어 주세요.</p>
+          <button class="kakao-link" type="submit">카톡으로 문의 <span aria-hidden="true">↗</span></button>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+          <div class="contact-fallback" id="contact-fallback" hidden>
+            <label for="contact-copy-text">직접 복사할 글</label>
+            <textarea id="contact-copy-text" rows="5" readonly></textarea>
+          </div>
+          <a class="contact-open-link" id="contact-open-link" href="https://open.kakao.com/o/soGtjIld" target="_blank" rel="noopener noreferrer" hidden>카카오톡 채팅 열기 ↗</a>
+        </form>
       </section>
     </footer>
   </div>
