@@ -1,5 +1,6 @@
 // 기존 doGet(e)는 그대로 두고, 이 파일을 같은 Apps Script 프로젝트에 추가합니다.
-// 알림은 웹 앱을 실행하는 계정으로 보내며, 문의 시트는 연결된 스프레드시트에 만듭니다.
+// 알림은 웹 앱을 실행하는 계정으로 보냅니다.
+// 첫 문의 때 스프레드시트를 만들고 ID를 스크립트 속성에 자동 저장합니다.
 
 function doPost(e) {
   const token = String((e && e.parameter && e.parameter.token) || "");
@@ -21,12 +22,21 @@ function doPost(e) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) {
       return contactResponse_(token, false, "not_configured");
     }
-    const book = SpreadsheetApp.getActiveSpreadsheet();
-    if (!book) return contactResponse_(token, false, "not_configured");
-
     const lock = LockService.getScriptLock();
     if (!lock.tryLock(10000)) return contactResponse_(token, false, "busy");
     try {
+      const properties = PropertiesService.getScriptProperties();
+      const spreadsheetId = properties.getProperty("CONTACT_SPREADSHEET_ID");
+      let book;
+      if (spreadsheetId) {
+        book = SpreadsheetApp.openById(spreadsheetId);
+      } else {
+        book = SpreadsheetApp.create("포트폴리오 문의");
+        const firstSheet = book.getSheets()[0];
+        firstSheet.setName("문의");
+        firstSheet.appendRow(["접수 시각", "이름", "문의 종류", "내용"]);
+        properties.setProperty("CONTACT_SPREADSHEET_ID", book.getId());
+      }
       let sheet = book.getSheetByName("문의");
       if (!sheet) {
         sheet = book.insertSheet("문의");
