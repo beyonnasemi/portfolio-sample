@@ -211,7 +211,7 @@
     const openLink = document.getElementById("contact-open-link");
     const directSend = document.getElementById("contact-direct-send");
     const kakaoUrl = "https://open.kakao.com/o/soGtjIld";
-    const scriptUrl = "https://script.google.com/macros/s/AKfycbwkHItM3go81rQD8fLzHewCiijwYLSX672QDqpdAAk-3pmvz-VfWETJS1_GceFi9FicTA/exec";
+    const scriptUrl = "https://script.google.com/macros/s/AKfycbxhULWuS6-DRy5rUFQ98w38oE3r0iSfzwY5twaUx7o_TeFQZkqj1AWZpyqFU7xbPmos/exec";
 
     function clearFeedback() {
       status.hidden = true;
