@@ -11,7 +11,7 @@
   <title>홍길동 · AI 실무 프로젝트 과정</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-  <link rel="stylesheet" href="styles/app.css?v=character-1">
+  <link rel="stylesheet" href="styles/app.css?v=character-2">
 </head>
 <body>
   <div class="page">
@@ -62,9 +62,9 @@
           </select>
           <label for="contact-message">내용</label>
           <textarea id="contact-message" rows="5" maxlength="500" required></textarea>
-          <p class="contact-note">내용은 500자까지, 바로 보내기는 하루 20건까지 접수합니다. 바로 보내면 문의 시트에 저장되고 메일 알림이 전송됩니다. 카톡으로 문의할 때는 글을 복사해 채팅창에 붙여 넣어 주세요.</p>
+          <p class="contact-note">내용은 500자까지, 이메일 알림은 하루 20건까지 접수합니다. 이메일 알림을 보내면 문의 시트에 저장되고 메일 알림이 전송됩니다. 카톡으로 문의할 때는 글을 복사해 채팅창에 붙여 넣어 주세요.</p>
           <div class="contact-actions">
-            <button class="direct-send" id="contact-direct-send" type="button">바로 보내기</button>
+            <button class="direct-send" id="contact-direct-send" type="button">이메일 알림 보내기</button>
             <button class="kakao-link" type="submit">카톡으로 문의 <span aria-hidden="true">↗</span></button>
           </div>
           <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
@@ -79,6 +79,6 @@
     </footer>
   </div>
   <script src="data/projects.js?v=study-2" defer></script>
-  <script src="scripts/app.js?v=study-1" defer></script>
+  <script src="scripts/app.js?v=contact-2" defer></script>
 </body>
 </html>

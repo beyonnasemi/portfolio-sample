@@ -324,7 +324,7 @@
       } finally {
         status.hidden = false;
         directSend.disabled = false;
-        directSend.textContent = "바로 보내기";
+        directSend.textContent = "이메일 알림 보내기";
       }
     });
 
