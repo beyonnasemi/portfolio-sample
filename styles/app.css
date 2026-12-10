@@ -132,6 +132,7 @@
     .feed-meal { display:grid; grid-template-columns:42px minmax(0,1fr); gap:12px; padding:12px 0; border-top:1px solid var(--line); }
     .feed-meal-type { color:var(--lime); font-size:.86rem; white-space:nowrap; }
     .feed-meal-dishes { margin:0; color:var(--text); font-size:.92rem; line-height:1.55; overflow-wrap:anywhere; }
+    .feed-updated { margin:0; color:var(--bg); font-family:var(--mono); font-size:.85rem; font-weight:700; }
     .install-guide strong { display:block; margin-bottom:5px; color:var(--text); }
     .install-guide p { max-width:680px; margin:0; }
     .detail-main { width:min(100%,920px); min-height:60vh; margin:0 auto; padding:clamp(72px,9vw,128px) 0 40px; }

@@ -62,12 +62,19 @@
   }
 
   function renderMealPanel(data) {
-    const meal = data?.meal;
-    if (meal?.date !== todayInKorea() || !Array.isArray(meal.meals)) return null;
-    const meals = meal.meals
-      .filter((item) => typeof item?.type === "string" && item.type.trim() && Array.isArray(item.dishes))
-      .map((item) => ({ type: item.type.trim(), dishes: item.dishes.filter((dish) => typeof dish === "string" && dish.trim()) }))
-      .filter((item) => item.dishes.length);
+    const mealDate = data?.mealDate ?? data?.meal?.date;
+    const mealItems = data?.meals ?? data?.meal?.meals;
+    if (mealDate !== todayInKorea() || !Array.isArray(mealItems)) return null;
+    const meals = mealItems
+      .map((item) => {
+        const type = item?.type ?? item?.name;
+        if (typeof type !== "string" || !type.trim() || !Array.isArray(item.dishes)) return null;
+        return {
+          type: type.trim(),
+          dishes: item.dishes.filter((dish) => typeof dish === "string" && dish.trim()),
+        };
+      })
+      .filter((item) => item?.dishes.length);
     if (!meals.length) return null;
 
     const panel = element("section", "feed-panel");
@@ -104,6 +111,14 @@
           const meal = renderMealPanel(data);
           if (news) panels.append(news);
           if (meal) panels.append(meal);
+          const sentAt = data?.sentAt ?? data?.updatedAt;
+          if ((news || meal) && sentAt && !Number.isNaN(Date.parse(sentAt))) {
+            const date = new Intl.DateTimeFormat("ko-KR", {
+              timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+              hour: "2-digit", minute: "2-digit", hour12: false,
+            }).format(new Date(sentAt));
+            card.append(element("p", "feed-updated", `마지막 알림 · ${date}`));
+          }
         })
         .catch(() => {});
     }
@@ -343,6 +358,6 @@
 
   // 휴대폰 설치와 오프라인 열기 (https 주소 또는 localhost에서만 동작)
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js?v=news-alert-2").catch(() => {}));
   }
 })();

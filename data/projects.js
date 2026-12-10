@@ -8,7 +8,7 @@ window.PORTFOLIO_PROJECTS = [
     name: "뉴스 자동화 알림",
     cardTitle: "뉴스 자동화\n알림",
     label: "NEWS",
-    feedUrl: "https://script.google.com/macros/s/AKfycbwkHItM3go81rQD8fLzHewCiijwYLSX672QDqpdAAk-3pmvz-VfWETJS1_GceFi9FicTA/exec",
+    feedUrl: "https://script.google.com/macros/s/AKfycby--reagL9cyDnvGf5CVctTvi0m9XYeXjfgavyVgvN0P8YURmy2i6kODcmbLaKI4QUJ/exec",
     description: "",
     image: null, // 예: { src: "assets/news-screen.png", alt: "뉴스 알림 화면" }
     what: "",
