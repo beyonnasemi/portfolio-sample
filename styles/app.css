@@ -74,6 +74,8 @@
     .direct-send:disabled { opacity:.6; cursor:wait; }
     .kakao-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; max-width:100%; margin-top:8px; padding:10px 20px; border:0; border-radius:999px; background:var(--lime); color:var(--bg); font:inherit; font-size:14px; font-weight:900; line-height:1.4; text-align:center; cursor:pointer; }
     .kakao-link:hover { background:var(--text); }
+    .kakao-chat { border:1px solid var(--line); background:transparent; color:var(--text); text-decoration:none; }
+    .kakao-chat:hover { background:var(--text); color:var(--bg); }
     .contact-status { margin:4px 0 0; color:var(--lime); font-size:14px; font-weight:700; overflow-wrap:anywhere; }
     .contact-fallback { min-width:0; }
     .contact-fallback label { display:block; margin-bottom:8px; }

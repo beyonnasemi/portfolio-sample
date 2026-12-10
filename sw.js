@@ -1,8 +1,8 @@
 // 서비스 워커 : 휴대폰 설치와 오프라인 열기를 맡는다.
 // 온라인이면 항상 새 파일을 받아 오고(배포한 수정이 바로 보임), 연결이 없을 때만 저장해 둔 파일을 보여 준다.
 // 파일 구성을 바꾸면 아래 버전 이름을 올린다.
-const CACHE = "portfolio-v6";
-const FILES = ["./", "index.html", "project.html", "styles/app.css?v=contact-1", "scripts/app.js?v=contact-1", "data/projects.js?v=news-alert-3",
+const CACHE = "portfolio-v7";
+const FILES = ["./", "index.html", "project.html", "styles/app.css?v=contact-2", "scripts/app.js?v=contact-2", "data/projects.js?v=news-alert-3",
   "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png"];
 
 self.addEventListener("install", (event) => {
