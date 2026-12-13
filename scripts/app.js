@@ -132,6 +132,41 @@
     return card;
   }
 
+  // 일정공부 카드 : 오늘 일정 중 '공개'로 표시한 것만 (전체는 앱에서 로그인한 본인만)
+  function renderStudyToday(body) {
+    const api = usableUrl(window.SCHEDULE_API);
+    if (!api) return;
+    const panel = element("section", "feed-panel study-today");
+    panel.append(element("h4", "feed-heading", "오늘 일정"));
+    const list = element("ol", "study-today-list");
+    const note = element("p", "study-today-note", "불러오는 중");
+    panel.append(list, note);
+    body.append(panel);
+    fetch(api, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("일정을 불러오지 못했습니다.");
+        return response.json();
+      })
+      .then((data) => {
+        const today = typeof data?.today === "string" ? data.today : todayInKorea();
+        const items = (Array.isArray(data?.items) ? data.items : [])
+          .filter((item) => item?.public === true && typeof item.title === "string" && item.title.trim())
+          .filter((item) => item.date === today || (item.endDate && item.date <= today && today <= item.endDate))
+          .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
+        if (!items.length) { note.textContent = "오늘 공개한 일정 없음"; return; }
+        note.remove();
+        items.forEach((item) => {
+          const row = element("li", "study-today-row");
+          row.append(element("strong", "study-today-time", item.endDate ? "종일" : (item.time || "종일")));
+          row.append(element("span", "study-today-title", item.title.trim()));
+          if (item.kind) row.append(element("em", "study-today-kind", item.kind));
+          if (item.done) row.classList.add("is-done");
+          list.append(row);
+        });
+      })
+      .catch(() => { note.textContent = "지금은 일정을 불러올 수 없음"; });
+  }
+
   function renderHome(root) {
     let readyCount = 0;
     projects.forEach((project, index) => {
@@ -145,14 +180,17 @@
       const card = element("article", `project-card${ready ? " is-ready" : ""}`);
       const top = element("div", "card-top");
       top.append(element("span", "card-number", `${String(index + 1).padStart(2, "0")} / ${project.label}`));
-      top.append(element("span", "card-status", ready ? "내용 보기 가능" : "준비 중"));
+      top.append(element("span", "card-status", project.id === "study" && page ? "오늘 일정 공개" : ready ? "내용 보기 가능" : "준비 중"));
       card.append(top);
       const mark = element("span", "card-mark", String(index + 1).padStart(2, "0"));
       mark.setAttribute("aria-hidden", "true");
       card.append(mark);
       const body = element("div", "card-body");
       body.append(element("h3", "card-title", project.cardTitle || project.name));
-      if (page) {
+      if (page && project.id === "study") {
+        body.append(element("p", "card-description", project.description));
+        renderStudyToday(body);
+      } else if (page) {
         body.append(element("p", "card-description", project.description));
         body.append(link("화면 보기 ↗", page, "card-link"));
       } else if (ready) {

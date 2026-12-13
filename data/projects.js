@@ -23,7 +23,7 @@ window.PORTFOLIO_PROJECTS = [
     id: "study",
     name: "일정공부 앱",
     label: "STUDY",
-    description: "달력에 일정 · 시험 · 학사일정 · 용돈 지출을 함께 표시하고, 학기별 시간표와 임시 변경, 공부 시간 · 용돈을 관리하는 앱. 공개 일정만 보여 주고 나머지는 로그인. 구글 시트에 저장",
+    description: "달력 · 학기별 시간표 · 공부 시간 · 용돈을 관리하고 코덱스 채팅(MCP)으로 일정을 등록하는 앱. 여기에는 오늘 일정 중 공개한 것만 표시",
     pageUrl: "study/index.html", // 같은 사이트 안 페이지 : 카드에서 바로 이동
     image: null,
     what: "",

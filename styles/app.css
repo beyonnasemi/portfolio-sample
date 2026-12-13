@@ -181,3 +181,13 @@
       .detail-section { padding:28px 0 42px; }
     }
     @media (max-width:360px) { .ticker-window { margin-inline:-14px; } }
+/* 일정공부 카드 : 오늘 공개 일정 */
+.study-today { margin-top:18px; }
+.study-today-list { margin:0; padding:0; list-style:none; }
+.study-today-row { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:10px; align-items:baseline; padding:10px 0; border-top:1px solid var(--line); }
+.study-today-time { color:var(--lime); font-size:.86rem; white-space:nowrap; }
+.study-today-title { color:var(--text); font-size:.95rem; overflow-wrap:anywhere; }
+.study-today-kind { font-style:normal; font-size:.75rem; color:var(--text); opacity:.7; white-space:nowrap; }
+.study-today-row.is-done .study-today-title { text-decoration:line-through; opacity:.6; }
+.study-today-note { margin:0; color:var(--text); opacity:.7; font-size:.9rem; }
+

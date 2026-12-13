@@ -411,7 +411,7 @@ body:not(.public) .public-only { display: none !important; }
 /* 여백 낙서 (넓은 화면에서만) */
 :root[data-theme="note"] .top { position: relative; }
 :root[data-theme="note"] .top::after {
-  content: ""; position: absolute; left: 200px; top: 6px; width: 120px; height: 60px; pointer-events: none; opacity: .85;
+  content: ""; position: absolute; left: 200px; top: 34px; width: 120px; height: 60px; pointer-events: none; opacity: .85;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='%232a56c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M44 44c10-14 26-20 44-16'/%3E%3Cpath d='M82 22l7 6-8 4'/%3E%3Cpath d='M98 12c3 2 3 6 0 8M104 8c5 4 5 12 0 16' stroke='%23e0453b'/%3E%3C/svg%3E") no-repeat;
 }
 :root[data-theme="note"] main { position: relative; }
@@ -447,3 +447,8 @@ body:not(.public) .public-only { display: none !important; }
   :root[data-theme="note"] .stat .k, :root[data-theme="note"] .stat .s { font-size: 15px; }
   :root[data-theme="note"] .chg { font-size: 0; padding: 0; }
 }
+
+/* 포트폴리오로 돌아가기 */
+.home-link { display: block; width: max-content; margin-bottom: 4px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.home-link:hover { color: var(--accent); }
+:root[data-theme="note"] .home-link { font-size: 17px; color: var(--accent); }
