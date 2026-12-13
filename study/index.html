@@ -9,11 +9,20 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem("study_theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (t !== "light" && t !== "dark" && t !== "note") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       document.documentElement.dataset.theme = t;
+      // 노트 스타일 손글씨 글꼴은 노트를 고를 때만 불러온다
+      window.loadNoteFont = function () {
+        if (document.getElementById("noteFont")) return;
+        var l = document.createElement("link");
+        l.id = "noteFont"; l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap";
+        document.head.appendChild(l);
+      };
+      if (t === "note") window.loadNoteFont();
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="top">
@@ -22,7 +31,11 @@
       <p id="today" class="sub">오늘 날짜 불러오는 중</p>
     </div>
     <div class="top-btns">
-      <button id="themeBtn" type="button" class="ghost">밝게</button>
+      <button id="themeBtn" type="button" class="ghost icon theme-btn" aria-label="화면 밝기 바꾸기">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        <svg class="pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M8 8.5h6M8 11.5h6M8 14.5h3.5"/><path d="M19.8 9.2l-4.6 7.9-2.1 1 .2-2.3 4.6-7.9z" class="nib"/></svg>
+      </button>
       <button id="reload" type="button" class="ghost">새로 고침</button>
       <button id="loginBtn" type="button" class="ghost" hidden>로그인</button>
       <button id="logoutBtn" type="button" class="ghost" hidden>로그아웃</button>
@@ -252,6 +265,6 @@
   </dialog>
 
   <script src="config.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

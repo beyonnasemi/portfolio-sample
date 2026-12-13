@@ -195,6 +195,20 @@ ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .link-row .dd.hot { color: var(--k-시험); }
 .link-row .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* 밝기 단추 : 어두운 화면엔 해(밝게로), 밝은 화면엔 달(어둡게로) */
+.theme-btn { position: relative; width: 44px; min-height: 44px; border-radius: 99px; overflow: hidden; flex: 0 0 44px !important; }
+.theme-btn svg { position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.theme-btn .sun { color: #ffd166; }
+.theme-btn .sun circle { fill: #ffd166; stroke: none; }
+.theme-btn .moon { color: #5b5bd6; fill: #5b5bd6; stroke: none; }
+.theme-btn .pen { color: #2a56c6; }
+.theme-btn .pen .nib { fill: #fff27a; }
+.theme-btn svg { opacity: 0; transform: rotate(-90deg) scale(.4); }
+:root[data-theme="dark"] .theme-btn .sun,
+:root[data-theme="light"] .theme-btn .pen,
+:root[data-theme="note"] .theme-btn .moon { opacity: 1; transform: none; }
+.theme-btn:hover { border-color: var(--accent); }
+
 /* 3판 : 공개 화면 · 학사 띠 · 시간표 변경 · 용돈 */
 body.public .auth-only { display: none !important; }
 body:not(.public) .public-only { display: none !important; }
@@ -277,4 +291,159 @@ body:not(.public) .public-only { display: none !important; }
   .money-row { grid-template-columns: auto 1fr auto auto; }
   .money-row .kind { display: none; }
   .tt-bar .small { margin-left: 0; }
+}
+
+/* ===== 손글씨 공부 노트 스타일 (data-theme="note") =====
+   줄 그은 종이 · 볼펜 잉크 · 손으로 그린 듯한 테두리 · 형광펜 강조 · 여백 낙서 */
+:root[data-theme="note"] {
+  --bg: #f6efdc;
+  --card: #fffcf2;
+  --card2: #fdf7e7;
+  --line: #34466e;
+  --text: #22305a;
+  --muted: #5f6a86;
+  --accent: #2a56c6;
+  --k-일정: #2f6fe0;
+  --k-공부: #1f9a66;
+  --k-시험: #e0453b;
+  --k-과제: #e48a1c;
+  --k-학사: #8a55d0;
+  --input: transparent;
+  --on-accent: #22305a;
+  --sun: #e0453b;
+  --sat: #2f6fe0;
+  --chg: #e0453b;
+  --minus: #e0453b;
+  --hl: #fff176;
+  --rule: #b9cdea;
+  --margin: #eaa3a3;
+  --sketch: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  --sketch2: 14px 225px 14px 255px / 255px 14px 225px 14px;
+  color-scheme: light;
+}
+:root[data-theme="note"] body {
+  font-family: "Gaegu", "Nanum Pen Script", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 19px;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(90deg, transparent 0 54px, var(--margin) 54px 56px, transparent 56px),
+    repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px);
+  background-attachment: local;
+}
+/* 제목 : 볼펜 손글씨 + 형광펜 */
+:root[data-theme="note"] h1 {
+  font-family: "Nanum Pen Script", "Gaegu", cursive; font-size: 46px; font-weight: 400; line-height: 1;
+  display: inline-block; padding: 0 6px; transform: rotate(-1.5deg);
+  background: linear-gradient(transparent 58%, var(--hl) 58% 90%, transparent 90%);
+}
+:root[data-theme="note"] h2 { font-family: "Nanum Pen Script", "Gaegu", cursive; font-size: 30px; font-weight: 400; }
+:root[data-theme="note"] h3 { color: var(--text); font-size: 20px; font-weight: 700; }
+:root[data-theme="note"] h3::before { content: "✎ "; color: var(--accent); }
+/* 손으로 그린 테두리 */
+:root[data-theme="note"] .card,
+:root[data-theme="note"] .stat,
+:root[data-theme="note"] .dlg,
+:root[data-theme="note"] .item,
+:root[data-theme="note"] .line-row,
+:root[data-theme="note"] .link-row {
+  border: 2px solid var(--line); border-radius: var(--sketch); box-shadow: 3px 4px 0 rgba(34, 48, 90, .12);
+}
+:root[data-theme="note"] .stat:nth-child(odd) { transform: rotate(-.7deg); }
+:root[data-theme="note"] .stat:nth-child(even) { transform: rotate(.6deg); border-radius: var(--sketch2); }
+:root[data-theme="note"] .stat b { font-size: 30px; }
+:root[data-theme="note"] .stat .k { font-weight: 700; color: var(--accent); }
+/* 단추 */
+:root[data-theme="note"] button { border: 2px solid var(--line); border-radius: var(--sketch2); background: var(--hl); color: var(--text); font-weight: 700; }
+:root[data-theme="note"] button.ghost { background: var(--card); }
+:root[data-theme="note"] button:hover:not(:disabled) { transform: rotate(-1deg); }
+:root[data-theme="note"] .theme-btn { border-radius: 50% 46% 52% 48%; }
+/* 입력칸 : 밑줄만 */
+:root[data-theme="note"] input:not([type="checkbox"]),
+:root[data-theme="note"] select {
+  border: 0; border-bottom: 2px solid var(--line); border-radius: 0; background: transparent; font-size: 19px;
+}
+:root[data-theme="note"] .item input[type="checkbox"],
+:root[data-theme="note"] .days input { accent-color: var(--k-시험); }
+/* 탭 : 고른 탭에 형광펜 */
+:root[data-theme="note"] .tabs { border-bottom: 2px dashed var(--line); }
+:root[data-theme="note"] .tabs button { border: 0; background: transparent; font-size: 21px; color: var(--muted); }
+:root[data-theme="note"] .tabs button[aria-selected="true"] {
+  color: var(--text); border-bottom: 0; background: linear-gradient(transparent 50%, var(--hl) 50% 88%, transparent 88%);
+}
+/* 막대 : 형광펜 칠 */
+:root[data-theme="note"] .bar,
+:root[data-theme="note"] .hbar .track,
+:root[data-theme="note"] .vbar .track { background: transparent; border: 1.5px solid var(--line); border-radius: var(--sketch2); }
+:root[data-theme="note"] .bar i,
+:root[data-theme="note"] .hbar i,
+:root[data-theme="note"] .vbar i { background: repeating-linear-gradient(-55deg, var(--hl) 0 6px, #ffe03a 6px 9px); }
+:root[data-theme="note"] .bar i.over { background: repeating-linear-gradient(-55deg, #ffb3ad 0 6px, #ff8d86 6px 9px); }
+/* 달력 */
+:root[data-theme="note"] .cal-cell {
+  background: rgba(255, 252, 242, .75); border: 1.5px solid color-mix(in srgb, var(--line) 55%, transparent); border-radius: var(--sketch);
+}
+:root[data-theme="note"] .cal-cell:nth-child(3n) { border-radius: var(--sketch2); }
+:root[data-theme="note"] .cal-cell .num { font-size: 18px; }
+:root[data-theme="note"] .cal-cell.today { border: 2px solid var(--line); box-shadow: none; }
+:root[data-theme="note"] .cal-cell.today .num {
+  background: transparent; color: var(--k-시험); border: 2.5px solid var(--k-시험); border-radius: 50% 45% 55% 48%; padding: 0 6px; transform: rotate(-6deg);
+}
+:root[data-theme="note"] .ev {
+  font-size: 15px; border: 0; border-radius: 2px;
+  background: linear-gradient(transparent 35%, color-mix(in srgb, var(--kc) 32%, transparent) 35% 92%, transparent 92%);
+}
+:root[data-theme="note"] .ev.span { background: color-mix(in srgb, var(--kc) 22%, transparent); border-top: 1.5px dashed var(--kc); border-bottom: 1.5px dashed var(--kc); }
+:root[data-theme="note"] .ev.done { text-decoration: line-through 2px var(--k-시험); }
+:root[data-theme="note"] .chg { border-radius: 50% 40% 55% 45%; transform: rotate(-8deg); font-family: "Nanum Pen Script", cursive; font-size: 16px; padding: 0 5px; }
+:root[data-theme="note"] .kind { border-width: 1.5px; border-radius: var(--sketch2); font-size: 14px; }
+:root[data-theme="note"] .tt-cell { border: 1.5px dashed color-mix(in srgb, var(--line) 50%, transparent); border-radius: var(--sketch2); background: transparent; font-size: 18px; }
+:root[data-theme="note"] .tt-cell.has { border: 2px solid var(--line); background: linear-gradient(transparent 55%, color-mix(in srgb, var(--hl) 80%, transparent) 55%); }
+:root[data-theme="note"] .chip { border: 1.5px solid var(--line); border-radius: var(--sketch2); background: var(--card); }
+:root[data-theme="note"] .chip.changed { background: linear-gradient(transparent 50%, #ffd0cc 50%); }
+:root[data-theme="note"] .notice { border: 2px dashed var(--k-시험); color: var(--text); transform: rotate(-.4deg); }
+:root[data-theme="note"] .dlg {
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px);
+}
+:root[data-theme="note"] .dlg::backdrop { background: rgba(70, 60, 30, .35); }
+:root[data-theme="note"] .days { border: 1.5px dashed var(--line); border-radius: var(--sketch2); }
+:root[data-theme="note"] .money-row .amt.out { text-decoration: underline wavy 1.5px var(--k-시험); text-underline-offset: 4px; }
+/* 여백 낙서 (넓은 화면에서만) */
+:root[data-theme="note"] .top { position: relative; }
+:root[data-theme="note"] .top::after {
+  content: ""; position: absolute; left: 200px; top: 6px; width: 120px; height: 60px; pointer-events: none; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60' fill='none' stroke='%232a56c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M44 44c10-14 26-20 44-16'/%3E%3Cpath d='M82 22l7 6-8 4'/%3E%3Cpath d='M98 12c3 2 3 6 0 8M104 8c5 4 5 12 0 16' stroke='%23e0453b'/%3E%3C/svg%3E") no-repeat;
+}
+:root[data-theme="note"] main { position: relative; }
+:root[data-theme="note"] main::after {
+  content: "오늘도 한 칸씩! ☺"; position: absolute; right: 12px; bottom: -6px; transform: rotate(-4deg);
+  font-family: "Nanum Pen Script", cursive; font-size: 26px; color: var(--k-시험); pointer-events: none;
+}
+:root[data-theme="note"] main { padding-bottom: 40px; }
+@media (max-width: 720px) {
+  :root[data-theme="note"] .top::after { display: none; }
+  :root[data-theme="note"] body { background-image: repeating-linear-gradient(180deg, transparent 0 33px, var(--rule) 33px 34px); }
+}
+@media (max-width: 560px) {
+  :root[data-theme="note"] body { font-size: 17px; }
+  :root[data-theme="note"] h1 { font-size: 40px; }
+  :root[data-theme="note"] .stat b { font-size: 24px; }
+  :root[data-theme="note"] .ev, :root[data-theme="note"] .ev.span { background: var(--kc); border: 0; border-radius: 99px; }
+  :root[data-theme="note"] .cal-cell .num { font-size: 15px; }
+  :root[data-theme="note"] .tabs button { font-size: 18px; }
+}
+/* 노트 : 손글씨 글꼴이 작게 보여 작은 글자 키움 */
+:root[data-theme="note"] .sub,
+:root[data-theme="note"] .stat .k,
+:root[data-theme="note"] .stat .s,
+:root[data-theme="note"] .status,
+:root[data-theme="note"] .legend,
+:root[data-theme="note"] .hint,
+:root[data-theme="note"] .item .meta,
+:root[data-theme="note"] .form label,
+:root[data-theme="note"] .cal-week span { font-size: 17px; }
+:root[data-theme="note"] .chg { font-size: 15px; line-height: 1.2; padding: 1px 6px; }
+@media (max-width: 560px) {
+  :root[data-theme="note"] .stat .k, :root[data-theme="note"] .stat .s { font-size: 15px; }
+  :root[data-theme="note"] .chg { font-size: 0; padding: 0; }
 }

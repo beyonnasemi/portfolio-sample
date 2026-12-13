@@ -747,13 +747,21 @@
   $("logoutBtn").addEventListener("click", function () { setKey(""); load("로그아웃"); });
 
   // ---------- 밝기 ----------
+  // 화면 스타일 : 어두움 → 밝음 → 손글씨 노트 → 어두움 (단추에는 다음 스타일 아이콘)
+  const THEMES = ["dark", "light", "note"];
+  const THEME_NAME = { dark: "어두운 화면으로", light: "밝은 화면으로", note: "손글씨 노트로" };
+  function nextTheme() {
+    const now = document.documentElement.dataset.theme;
+    return THEMES[(THEMES.indexOf(now) + 1) % THEMES.length];
+  }
   function paintThemeBtn() {
-    const dark = document.documentElement.dataset.theme !== "light";
-    $("themeBtn").textContent = dark ? "밝게" : "어둡게";
-    $("themeBtn").setAttribute("aria-label", dark ? "밝은 화면으로" : "어두운 화면으로");
+    const label = THEME_NAME[nextTheme()] + " 바꾸기";
+    $("themeBtn").setAttribute("aria-label", label);
+    $("themeBtn").title = label;
   }
   $("themeBtn").addEventListener("click", function () {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    const next = nextTheme();
+    if (next === "note" && window.loadNoteFont) window.loadNoteFont();
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("study_theme", next); } catch (e) {}
     paintThemeBtn();
