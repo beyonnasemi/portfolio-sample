@@ -803,5 +803,20 @@
   });
   $("reload").addEventListener("click", function () { load(); });
 
+  // ---------- 자동 새로 고침 ----------
+  // 채팅(MCP) · 다른 기기에서 바꾼 일정이 열어 둔 화면에도 보이도록 30초마다, 탭으로 돌아올 때 다시 읽는다.
+  // 입력 중이거나 창(등록 · 날짜 상세 등)이 열려 있으면 건너뛴다.
+  let autoBusy = false;
+  async function autoLoad() {
+    if (autoBusy || document.hidden) return;
+    if (document.querySelector("dialog[open]")) return;
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+    autoBusy = true;
+    try { await load(); } finally { autoBusy = false; }
+  }
+  setInterval(autoLoad, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) autoLoad(); });
+
   load();
 })();

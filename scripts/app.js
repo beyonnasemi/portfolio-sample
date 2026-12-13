@@ -149,6 +149,9 @@
     const note = element("p", "study-today-note", "불러오는 중");
     panel.append(list, note);
     body.append(panel);
+    // 열어 둔 채로도 바뀐 일정이 보이도록 30초마다, 탭으로 돌아올 때 다시 읽는다.
+    const fill = () => {
+    if (document.hidden) return;
     fetch(api, { cache: "no-store" })
       .then((response) => {
         if (!response.ok) throw new Error("일정을 불러오지 못했습니다.");
@@ -160,7 +163,8 @@
           .filter((item) => item?.public === true && typeof item.title === "string" && item.title.trim())
           .filter((item) => item.date === today || (item.endDate && item.date <= today && today <= item.endDate))
           .sort((a, b) => String(a.time || "").localeCompare(String(b.time || "")));
-        if (!items.length) { note.textContent = "오늘 공개한 일정 없음"; return; }
+        list.replaceChildren();
+        if (!items.length) { note.textContent = "오늘 공개한 일정 없음"; if (!note.isConnected) panel.append(note); return; }
         note.remove();
         items.forEach((item) => {
           const row = element("li", "study-today-row");
@@ -171,7 +175,11 @@
           list.append(row);
         });
       })
-      .catch(() => { note.textContent = "지금은 일정을 불러올 수 없음"; });
+      .catch(() => { if (!list.children.length) { note.textContent = "지금은 일정을 불러올 수 없음"; if (!note.isConnected) panel.append(note); } });
+    };
+    fill();
+    setInterval(fill, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) fill(); });
   }
 
   function renderHome(root) {
