@@ -301,32 +301,53 @@
       });
     }
 
-    directSend.addEventListener("click", async () => {
-      const values = contactValues();
-      if (!values) return;
-      clearFeedback();
-      directSend.disabled = true;
-      directSend.textContent = "전송 중…";
-      try {
-        const result = await postContact(values);
-        if (result.ok) {
-          status.textContent = "전송됨";
-          form.reset();
-        } else if (result.code === "daily_limit") {
-          status.textContent = "오늘 접수 가능한 20건이 모두 찼습니다. 카톡으로 문의해 주세요.";
-        } else if (result.code === "mail_error") {
-          status.textContent = "문의는 저장됐지만 메일 알림에 실패했습니다. 카톡으로 문의해 주세요.";
-        } else {
-          status.textContent = "전송에 실패했습니다. 카톡으로 문의해 주세요.";
+    const aiceaSend = document.getElementById("contact-aicea-send");
+    const messages = {
+      mail: {
+        sent: "전송됨",
+        daily_limit: "오늘 접수 가능한 20건이 모두 찼습니다. 카톡으로 문의해 주세요.",
+        mail_error: "문의는 저장됐지만 메일 알림에 실패했습니다. 카톡으로 문의해 주세요.",
+      },
+      aicea: {
+        sent: "협회 담당자 카카오톡으로 전송됨",
+        daily_limit: "오늘 협회 문의 13건이 모두 찼습니다. 이메일 알림이나 카톡으로 문의해 주세요.",
+        not_ready: "협회 문의는 아직 준비 중입니다. 이메일 알림이나 카톡으로 문의해 주세요.",
+        alimtalk_error: "문의는 저장됐지만 카카오톡 알림 전송에 실패했습니다. 카톡으로 문의해 주세요.",
+      },
+    };
+    const closedText = "문의 접수 기간이 끝났습니다. 카톡으로 문의해 주세요.";
+
+    function setupSend(button, route) {
+      if (!button) return;
+      const label = button.textContent;
+      const text = messages[route];
+      button.addEventListener("click", async () => {
+        const values = contactValues();
+        if (!values) return;
+        clearFeedback();
+        button.disabled = true;
+        button.textContent = "전송 중…";
+        try {
+          const result = await postContact(route === "aicea" ? { ...values, route } : values);
+          if (result.ok) {
+            status.textContent = text.sent;
+            form.reset();
+          } else if (result.code === "closed") {
+            status.textContent = closedText;
+          } else {
+            status.textContent = text[result.code] || "전송에 실패했습니다. 카톡으로 문의해 주세요.";
+          }
+        } catch {
+          status.textContent = "전송 결과를 확인하지 못했습니다. 카톡으로 문의해 주세요. 이미 접수됐을 수 있습니다.";
+        } finally {
+          status.hidden = false;
+          button.disabled = false;
+          button.textContent = label;
         }
-      } catch {
-        status.textContent = "전송 결과를 확인하지 못했습니다. 카톡으로 문의해 주세요. 이미 접수됐을 수 있습니다.";
-      } finally {
-        status.hidden = false;
-        directSend.disabled = false;
-        directSend.textContent = "이메일 알림 보내기";
-      }
-    });
+      });
+    }
+    setupSend(directSend, "mail");
+    setupSend(aiceaSend, "aicea");
 
     [nameField, messageField].forEach((field) => field.addEventListener("input", () => field.setCustomValidity("")));
     form.addEventListener("submit", async (event) => {

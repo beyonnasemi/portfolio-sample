@@ -87,6 +87,8 @@
     .direct-send { display:inline-flex; align-items:center; justify-content:center; min-height:48px; max-width:100%; margin-top:8px; padding:10px 20px; border:1px solid var(--lime); border-radius:999px; background:transparent; color:var(--lime); font:inherit; font-size:14px; font-weight:900; line-height:1.4; text-align:center; cursor:pointer; }
     .direct-send:hover { background:var(--lime); color:var(--bg); }
     .direct-send:disabled { opacity:.6; cursor:wait; }
+    .aicea-send { border-color:#fee500; color:#fee500; }
+    .aicea-send:hover { background:#fee500; color:#191919; }
     .kakao-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:48px; max-width:100%; margin-top:8px; padding:10px 20px; border:0; border-radius:999px; background:var(--lime); color:var(--bg); font:inherit; font-size:14px; font-weight:900; line-height:1.4; text-align:center; cursor:pointer; }
     .kakao-link:hover { background:var(--text); }
     .kakao-chat { border:1px solid var(--line); background:transparent; color:var(--text); text-decoration:none; }
