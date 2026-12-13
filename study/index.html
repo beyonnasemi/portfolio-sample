@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>일정공부</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <script>
+    // 화면 밝기 : 고른 값이 있으면 그것, 없으면 기기 설정을 따름(그리기 전에 정해서 깜빡임 없게)
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("study_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="top">
@@ -13,13 +22,18 @@
       <p id="today" class="sub">오늘 날짜 불러오는 중</p>
     </div>
     <div class="top-btns">
+      <button id="themeBtn" type="button" class="ghost">밝게</button>
       <button id="reload" type="button" class="ghost">새로 고침</button>
-      <button id="openAdd" type="button">+ 일정 추가</button>
+      <button id="loginBtn" type="button" class="ghost" hidden>로그인</button>
+      <button id="logoutBtn" type="button" class="ghost" hidden>로그아웃</button>
+      <button id="openAdd" type="button" class="auth-only">+ 일정 추가</button>
     </div>
   </header>
 
   <main>
-    <section class="stats" aria-label="요약">
+    <p class="public-only notice">공개한 일정만 보이는 화면 · 전체 보기와 등록은 로그인 뒤</p>
+
+    <section class="stats auth-only" aria-label="요약">
       <div class="stat"><span class="k">오늘 할 일</span><b id="sToday">-</b><span id="sTodaySub" class="s"></span></div>
       <div class="stat"><span class="k">이번 주 공부</span><b id="sWeek">-</b><div class="bar"><i id="sWeekBar"></i></div></div>
       <div class="stat"><span class="k">연속 공부</span><b id="sStreak">-</b><span id="sStreakSub" class="s"></span></div>
@@ -28,8 +42,9 @@
 
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" data-view="cal" aria-selected="true">달력</button>
-      <button type="button" role="tab" data-view="tt" aria-selected="false">시간표</button>
-      <button type="button" role="tab" data-view="study" aria-selected="false">공부 관리</button>
+      <button type="button" role="tab" data-view="tt" aria-selected="false" class="auth-only">시간표</button>
+      <button type="button" role="tab" data-view="study" aria-selected="false" class="auth-only">공부 관리</button>
+      <button type="button" role="tab" data-view="money" aria-selected="false" class="auth-only">용돈</button>
     </nav>
 
     <p id="status" class="status" role="status">불러오는 중</p>
@@ -43,12 +58,44 @@
       </div>
       <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div id="calGrid" class="cal-grid"></div>
-      <p class="legend"><i class="k-일정"></i>일정 <i class="k-공부"></i>공부 <i class="k-시험"></i>시험 <i class="k-과제"></i>과제 · 날짜를 누르면 상세 일정</p>
+      <p class="legend">
+        <i class="k-일정"></i>일정 <i class="k-공부"></i>공부 <i class="k-시험"></i>시험 <i class="k-과제"></i>과제 <i class="k-학사"></i>학사
+        <span class="auth-only"><b class="chg">변경</b> 시간표 변경 · <b class="money-k">-원</b> 그날 지출</span>
+        · 날짜를 누르면 상세
+      </p>
     </section>
 
     <section id="view-tt" class="view" hidden>
+      <div class="tt-bar">
+        <label class="sem-pick">학기 <select id="semSel"></select></label>
+        <span id="semRange" class="s"></span>
+        <button id="openSem" type="button" class="ghost small">학기 관리</button>
+      </div>
       <div class="tt-wrap"><table id="ttTable" class="tt"></table></div>
-      <p class="hint">칸을 누르면 과목 입력 · 저장하면 구글 시트 '시간표' 탭에 기록</p>
+      <p class="hint">칸을 누르면 과목 입력 · 날짜에 맞는 학기 시간표가 달력 상세에 표시됨</p>
+
+      <div class="card ch-card">
+        <h3>시간표 임시 변경</h3>
+        <form id="chForm" class="form ch-form" autocomplete="off">
+          <div class="row">
+            <label>시작일 <input id="chFrom" type="date" required></label>
+            <label>종료일 <input id="chTo" type="date"></label>
+          </div>
+          <fieldset class="days">
+            <legend>요일 (안 고르면 기간 안 모든 날)</legend>
+            <label><input type="checkbox" value="월">월</label><label><input type="checkbox" value="화">화</label>
+            <label><input type="checkbox" value="수">수</label><label><input type="checkbox" value="목">목</label>
+            <label><input type="checkbox" value="금">금</label><label><input type="checkbox" value="토">토</label>
+            <label><input type="checkbox" value="일">일</label>
+          </fieldset>
+          <div class="row">
+            <label>교시 <select id="chPeriod"><option value="">하루 전체</option></select></label>
+            <label>바뀐 내용 <input id="chText" type="text" maxlength="40" placeholder="예: AI 실무 프로젝트, 시험" required></label>
+          </div>
+          <button type="submit" id="chBtn">변경 등록</button>
+        </form>
+        <ul id="chList" class="plain ch-list"></ul>
+      </div>
     </section>
 
     <section id="view-study" class="view" hidden>
@@ -73,6 +120,46 @@
         <div class="card"><h3>밀린 공부 · 과제</h3><ul id="overdue" class="plain"></ul></div>
       </div>
     </section>
+
+    <section id="view-money" class="view" hidden>
+      <div class="cal-head">
+        <button id="mPrev" type="button" class="ghost icon" aria-label="이전 달">‹</button>
+        <h2 id="mTitle"></h2>
+        <button id="mNext" type="button" class="ghost icon" aria-label="다음 달">›</button>
+      </div>
+      <div class="stats money-stats">
+        <div class="stat"><span class="k">수입</span><b id="mIn">-</b></div>
+        <div class="stat"><span class="k">지출</span><b id="mOut">-</b></div>
+        <div class="stat"><span class="k">남은 돈</span><b id="mLeft">-</b></div>
+        <div class="stat"><span class="k">예산 대비 지출</span><b id="mBudget">-</b><div class="bar"><i id="mBudgetBar"></i></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>기록하기</h3>
+          <form id="moneyForm" class="form" autocomplete="off">
+            <div class="row">
+              <label>날짜 <input id="mDate" type="date" required></label>
+              <label>구분 <select id="mType"><option>지출</option><option>수입</option></select></label>
+            </div>
+            <div class="row">
+              <label>항목 <input id="mItem" type="text" maxlength="20" list="moneyItems" placeholder="예: 간식" required></label>
+              <label>금액(원) <input id="mAmount" type="number" min="1" max="10000000" step="1" placeholder="예: 3000" required></label>
+            </div>
+            <label>메모 <input id="mMemo" type="text" maxlength="100" placeholder="선택"></label>
+            <button type="submit" id="mBtn">기록</button>
+          </form>
+          <form id="budgetForm" class="goal-form budget-form">
+            <span>한 달 예산</span>
+            <input id="budgetVal" type="number" min="0" max="10000000" step="1000" aria-label="한 달 예산(원)">
+            <span>원</span>
+            <button type="submit" class="small">저장</button>
+          </form>
+        </div>
+        <div class="card"><h3>항목별 지출 (이번 달)</h3><div id="moneyCats" class="hbars"></div></div>
+      </div>
+      <div class="card"><h3>이번 달 기록</h3><ul id="moneyList" class="plain"></ul></div>
+      <datalist id="moneyItems"><option value="용돈"><option value="간식"><option value="식사"><option value="교통"><option value="학용품"><option value="책"><option value="선물"><option value="저축"><option value="기타"></datalist>
+    </section>
   </main>
 
   <!-- 날짜 상세 -->
@@ -83,7 +170,11 @@
     </div>
     <div id="dayTT" class="chips"></div>
     <div id="dayItems"></div>
-    <button id="dayAdd" type="button" class="wide">+ 이 날짜에 추가</button>
+    <div id="dayMoney"></div>
+    <div class="row auth-only">
+      <button id="dayAdd" type="button">+ 일정 추가</button>
+      <button id="dayMoneyAdd" type="button" class="ghost">+ 용돈 기록</button>
+    </div>
   </dialog>
 
   <!-- 일정 추가 -->
@@ -95,17 +186,19 @@
       </div>
       <label>제목 <input id="title" type="text" maxlength="100" placeholder="예: 수학 문제집 3단원" required></label>
       <div class="row">
-        <label>날짜 <input id="date" type="date" required></label>
-        <label>시간 <input id="time" type="time"></label>
-      </div>
-      <div class="row">
         <label>구분
-          <select id="kind"><option>일정</option><option>공부</option><option>시험</option><option>과제</option></select>
+          <select id="kind"><option>일정</option><option>공부</option><option>시험</option><option>과제</option><option>학사</option></select>
         </label>
         <label id="subjectWrap">과목 <input id="subject" type="text" maxlength="20" list="subjectList" placeholder="예: 수학"></label>
       </div>
+      <div class="row">
+        <label>날짜 <input id="date" type="date" required></label>
+        <label id="timeWrap">시간 <input id="time" type="time"></label>
+        <label id="endWrap" hidden>끝나는 날 <input id="endDate" type="date"></label>
+      </div>
       <label id="minutesWrap">공부 시간(분) <input id="minutes" type="number" min="0" max="1440" step="5" placeholder="예: 50"></label>
       <label>메모 <input id="memo" type="text" maxlength="200" placeholder="개인정보는 적지 않기"></label>
+      <label class="check"><input id="isPublic" type="checkbox"> 포트폴리오에 공개 (로그인 안 한 사람에게도 보임)</label>
       <datalist id="subjectList"></datalist>
       <button type="submit" id="addBtn">등록</button>
     </form>
@@ -126,7 +219,39 @@
     </form>
   </dialog>
 
+  <!-- 학기 관리 -->
+  <dialog id="semDlg" class="dlg small-dlg">
+    <div class="dlg-head">
+      <h2>학기 관리</h2>
+      <button type="button" class="ghost icon" data-close aria-label="닫기">×</button>
+    </div>
+    <ul id="semList" class="plain"></ul>
+    <form id="semForm" class="form" autocomplete="off">
+      <label>학기 이름 <input id="semName" type="text" maxlength="30" placeholder="예: 2026-2학기" required></label>
+      <div class="row">
+        <label>시작일 <input id="semStart" type="date" required></label>
+        <label>종료일 <input id="semEnd" type="date" required></label>
+      </div>
+      <button type="submit" id="semBtn">학기 저장</button>
+    </form>
+    <p class="hint">기간에 들지 않는 날짜는 '기본' 시간표를 씀 · 같은 이름으로 저장하면 기간만 바뀜</p>
+  </dialog>
+
+  <!-- 로그인 -->
+  <dialog id="loginDlg" class="dlg small-dlg">
+    <form id="loginForm" class="form">
+      <div class="dlg-head">
+        <h2>로그인</h2>
+        <button type="button" class="ghost icon" data-close aria-label="닫기">×</button>
+      </div>
+      <label>비밀번호 <input id="loginPw" type="password" autocomplete="current-password" required></label>
+      <p id="loginErr" class="status err" role="alert"></p>
+      <p class="hint">이 브라우저에 로그인이 기억됨 · 공용 PC에서는 다 쓴 뒤 로그아웃</p>
+      <button type="submit" id="loginGo">로그인</button>
+    </form>
+  </dialog>
+
   <script src="config.js"></script>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
