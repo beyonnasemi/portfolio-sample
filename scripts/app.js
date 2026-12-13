@@ -71,7 +71,8 @@
   function renderMealPanel(data) {
     const mealDate = data?.mealDate ?? data?.meal?.date;
     const mealItems = data?.meals ?? data?.meal?.meals;
-    if (mealDate !== todayInKorea() || !Array.isArray(mealItems)) return null;
+    // 오늘 급식, 없으면 피드가 알려 준 다음 급식일(지난 날짜는 숨김)
+    if (typeof mealDate !== "string" || mealDate < todayInKorea() || !Array.isArray(mealItems)) return null;
     const meals = mealItems
       .map((item) => {
         const type = item?.type ?? item?.name;
@@ -85,7 +86,13 @@
     if (!meals.length) return null;
 
     const panel = element("section", "feed-panel");
-    panel.append(element("h4", "feed-heading", "오늘 급식"));
+    let heading = "오늘 급식";
+    if (mealDate !== todayInKorea()) {
+      const [y, m, d] = mealDate.split("-").map(Number);
+      const day = "일월화수목금토"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+      heading = `다음 급식 · ${m}/${d}(${day})`;
+    }
+    panel.append(element("h4", "feed-heading", heading));
     const list = element("div", "feed-meal-list");
     meals.forEach((item) => {
       const row = element("div", "feed-meal");
@@ -124,7 +131,7 @@
               timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
               hour: "2-digit", minute: "2-digit", hour12: false,
             }).format(new Date(sentAt));
-            card.append(element("p", "feed-updated", `마지막 알림 · ${date}`));
+            card.append(element("p", "feed-updated", `업데이트 · ${date}`));
           }
         })
         .catch(() => {});
@@ -190,6 +197,7 @@
       if (page && project.id === "study") {
         body.append(element("p", "card-description", project.description));
         renderStudyToday(body);
+        body.append(link("앱 열기 ↗", page, "card-link"));
       } else if (page) {
         body.append(element("p", "card-description", project.description));
         body.append(link("화면 보기 ↗", page, "card-link"));
