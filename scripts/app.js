@@ -235,7 +235,7 @@
       return;
     }
 
-    document.title = `${project.name} · 홍길동`;
+    document.title = `${project.name} · 해양마`;
     root.append(element("p", "section-kicker", `PROJECT / ${project.label}`));
     root.append(element("h1", "detail-title", project.name));
     root.append(element("p", "detail-intro", project.description));
