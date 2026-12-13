@@ -21,7 +21,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: "study",
-    name: "일정공부 앱",
+    name: "일정관리 앱",
     label: "STUDY",
     description: "달력 · 학기별 시간표 · 공부 시간 · 용돈을 관리하고 코덱스 채팅(MCP)으로 일정을 등록하는 앱. 여기에는 오늘 일정 중 공개한 것만 표시",
     pageUrl: "study/index.html", // 같은 사이트 안 페이지 : 카드에서 바로 이동
